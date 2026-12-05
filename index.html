@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>PixelPlay</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#080f25;color:white;font-family:Arial,sans-serif}
+
+header{padding:25px 6%;background:linear-gradient(120deg,#10265c,#071020);border-bottom:2px solid #1769db}
+
+h1{font-size:38px;margin:0;color:#55aaff}
+
+nav{display:flex;gap:12px;margin-top:20px}
+
+button{background:#18366c;color:white;border:1px solid #3979d5;padding:12px 22px;border-radius:12px;cursor:pointer;font-weight:bold}
+
+button.active{background:#1769db}
+
+main{max-width:1100px;margin:auto;padding:25px}
+
+.search{width:100%;padding:17px 22px;border-radius:30px;border:2px solid #3979d5;background:#101d38;color:white;font-size:17px;margin:20px 0}
+
+h2{color:#65adff}
+
+.apps,.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+
+.tile{background:#14264a;border:1px solid #284d85;border-radius:15px;padding:18px;text-align:center;text-decoration:none;color:white;transition:.2s}
+
+.tile:hover{transform:translateY(-4px);background:#203d70}
+
+.icon{font-size:35px;margin-bottom:10px}
+
+.game{min-height:115px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:bold}
+
+.hidden{display:none}
+
+footer{text-align:center;padding:30px;color:#8199c5}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>PIXELPLAY</h1>
+
+<p>Your favorite games and apps all in one place</p>
+
+<nav>
+
+<button class="active" onclick="showPage('home',this)">Home</button>
+
+<button onclick="showPage('games',this)">Games</button>
+
+</nav>
+
+</header>
+
+<main>
+
+<section id="home">
+
+<h2>Find something to play</h2>
+
+<input class="search" id="searchHome" placeholder="Search games..." oninput="searchGames(this.value)">
+
+<h2>APPS</h2>
+
+<div class="apps">
+
+<a class="tile" href="https://tubitv.com"><div class="icon">▶</div>Tubi</a>
+
+<a class="tile" href="https://scratch.mit.edu"><div class="icon">🐱</div>Scratch</a>
+
+<a class="tile" href="https://pluto.tv"><div class="icon">📺</div>Pluto TV</a>
+
+<a class="tile" href="https://discord.com"><div class="icon">💬</div>Discord</a>
+
+<a class="tile" href="https://poki.com"><div class="icon">🎮</div>Poki</a>
+
+<a class="tile" href="https://www.coolmathgames.com"><div class="icon">🧠</div>Coolmath Games</a>
+
+</div>
+
+<h2>POPULAR GAMES</h2>
+
+<div class="games" id="homeGames"></div>
+
+</section>
+
+<section id="games" class="hidden">
+
+<h2>GAME LIBRARY</h2>
+
+<input class="search" id="searchGames" placeholder="Search all games..." oninput="searchGames(this.value)">
+
+<div class="games" id="allGames"></div>
+
+</section>
+
+</main>
+
+<footer>PIXELPLAY</footer>
+
+<script>
+
+const games=[
+
+["Slope","https://www.coolmathgames.com/0-slope"],
+
+["Run 3","https://run3.io/"],
+
+["Basketball Stars","https://www.miniclip.com/games/basketball-stars"],
+
+["Moto X3M","https://poki.com/en/g/moto-x3m"],
+
+["Geometry Dash","https://www.coolmathgames.com/0-geometry-dash"],
+
+["Subway Surfers","https://poki.com/en/g/subway-surfers"],
+
+["Snow Rider 3D","https://poki.com/en/g/snow-rider-3d"],
+
+["Drive Mad","https://poki.com/en/g/drive-mad"],
+
+["Eggy Car","https://poki.com/en/g/eggy-car"],
+
+["Smash Karts","https://poki.com/en/g/smash-karts"],
+
+["Stickman Hook","https://poki.com/en/g/stickman-hook"],
+
+["Retro Bowl","https://poki.com/en/g/retro-bowl"],
+
+["Drift Hunters","https://poki.com/en/g/drift-hunters"],
+
+["Temple Run 2","https://poki.com/en/g/temple-run-2"],
+
+["Monkey Mart","https://poki.com/en/g/monkey-mart"]
+
+];
+
+function render(list,id){
+
+document.getElementById(id).innerHTML=list.map(g=>
+
+`<a class="tile game" href="${g[1]}" target="_blank" rel="noopener">${g[0]}</a>`
+
+).join("");
+
+}
+
+function showPage(page,btn){
+
+document.getElementById("home").classList.toggle("hidden",page!=="home");
+
+document.getElementById("games").classList.toggle("hidden",page!=="games");
+
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+
+btn.classList.add("active");
+
+}
+
+function searchGames(value){
+
+const results=games.filter(g=>g[0].toLowerCase().includes(value.toLowerCase()));
+
+render(results,"homeGames");
+
+render(results,"allGames");
+
+}
+
+render(games,"homeGames");
+
+render(games,"allGames");
+
+</script>
+
+</body>
+
+</html>
+
