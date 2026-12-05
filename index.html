@@ -16,35 +16,51 @@
 
 body{margin:0;background:#080f25;color:white;font-family:Arial,sans-serif}
 
-header{padding:25px 6%;background:linear-gradient(120deg,#10265c,#071020);border-bottom:2px solid #1769db}
+header{padding:24px;text-align:center;background:linear-gradient(120deg,#10265c,#071020);border-bottom:2px solid #1769db}
 
-h1{font-size:38px;margin:0;color:#55aaff}
+header h1{font-size:38px;letter-spacing:5px;margin:5px;color:#55aaff}
 
-nav{display:flex;gap:12px;margin-top:20px}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px;background:#101c38;position:sticky;top:0;z-index:5}
 
-button{background:#18366c;color:white;border:1px solid #3979d5;padding:12px 22px;border-radius:12px;cursor:pointer;font-weight:bold}
+button,.tab{background:#17366d;color:white;border:1px solid #347bd8;padding:11px 16px;border-radius:9px;cursor:pointer}
 
-button.active{background:#1769db}
+button:hover,.tab:hover{background:#2464bb}
 
-main{max-width:1100px;margin:auto;padding:25px}
+input{width:min(90%,550px);padding:14px;border-radius:10px;border:1px solid #347bd8;background:#101c38;color:white;font-size:16px}
 
-.search{width:100%;padding:17px 22px;border-radius:30px;border:2px solid #3979d5;background:#101d38;color:white;font-size:17px;margin:20px 0}
+.search{text-align:center;padding:20px}
 
-h2{color:#65adff}
+main{max-width:1200px;margin:auto;padding:15px}
 
-.apps,.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+h2{color:#62aaff}
 
-.tile{background:#14264a;border:1px solid #284d85;border-radius:15px;padding:18px;text-align:center;text-decoration:none;color:white;transition:.2s}
+.section{margin:25px 0}
 
-.tile:hover{transform:translateY(-4px);background:#203d70}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
 
-.icon{font-size:35px;margin-bottom:10px}
+.game{background:linear-gradient(145deg,#182d55,#10182e);border:1px solid #244b85;padding:17px;border-radius:12px;cursor:pointer;min-height:90px}
 
-.game{min-height:115px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:bold}
+.game:hover{border-color:#62aaff;transform:translateY(-2px)}
+
+.game strong{display:block;margin-bottom:8px}
+
+.small{color:#a9bad7;font-size:12px}
 
 .hidden{display:none}
 
-footer{text-align:center;padding:30px;color:#8199c5}
+#playArea{background:#101c38;padding:18px;border-radius:14px;text-align:center}
+
+canvas{background:#050b19;border:2px solid #347bd8;border-radius:10px;width:min(100%,650px);touch-action:none}
+
+#gameInfo{margin:12px}
+
+#controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px}
+
+.movie{background:linear-gradient(120deg,#25204b,#101c38);padding:20px;border-radius:12px}
+
+a{color:#70b8ff}
+
+footer{text-align:center;padding:25px;color:#8195b9}
 
 </style>
 
@@ -56,135 +72,309 @@ footer{text-align:center;padding:30px;color:#8199c5}
 
 <h1>PIXELPLAY</h1>
 
-<p>Your favorite games and apps all in one place</p>
+<p>Your place for games and entertainment</p>
+
+</header>
 
 <nav>
 
-<button class="active" onclick="showPage('home',this)">Home</button>
+<button onclick="show('home')">Home</button>
 
-<button onclick="showPage('games',this)">Games</button>
+<button onclick="show('games')">All Games</button>
+
+<button onclick="show('movies')">Movies & TV</button>
 
 </nav>
 
-</header>
+<div class="search">
+
+<input id="search" placeholder="Search games, categories and levels..." oninput="renderGames()">
+
+</div>
 
 <main>
 
 <section id="home">
 
-<h2>Find something to play</h2>
+<h2>Welcome to PixelPlay</h2>
 
-<input class="search" id="searchHome" placeholder="Search games..." oninput="searchGames(this.value)">
+<p>Pick a game or search for something to play.</p>
 
-<h2>APPS</h2>
+<div class="grid">
 
-<div class="apps">
+<div class="game" onclick="show('games')"><strong>🎮 All Games</strong><span class="small">100 arcade challenges</span></div>
 
-<a class="tile" href="https://tubitv.com"><div class="icon">▶</div>Tubi</a>
-
-<a class="tile" href="https://scratch.mit.edu"><div class="icon">🐱</div>Scratch</a>
-
-<a class="tile" href="https://pluto.tv"><div class="icon">📺</div>Pluto TV</a>
-
-<a class="tile" href="https://discord.com"><div class="icon">💬</div>Discord</a>
-
-<a class="tile" href="https://poki.com"><div class="icon">🎮</div>Poki</a>
-
-<a class="tile" href="https://www.coolmathgames.com"><div class="icon">🧠</div>Coolmath Games</a>
+<div class="game" onclick="show('movies')"><strong>🎬 Movies & TV</strong><span class="small">Watch on Tubi</span></div>
 
 </div>
 
-<h2>POPULAR GAMES</h2>
-
-<div class="games" id="homeGames"></div>
+<div class="section"><h2>Game Categories</h2><div class="grid" id="categories"></div></div>
 
 </section>
 
 <section id="games" class="hidden">
 
-<h2>GAME LIBRARY</h2>
+<h2>Game Library</h2>
 
-<input class="search" id="searchGames" placeholder="Search all games..." oninput="searchGames(this.value)">
+<p class="small">10 game styles with 10 challenge levels each</p>
 
-<div class="games" id="allGames"></div>
+<div id="gameList" class="grid"></div>
+
+</section>
+
+<section id="movies" class="hidden">
+
+<h2>Movies & TV</h2>
+
+<div class="movie">
+
+<h3>Watch on Tubi</h3>
+
+<p>Browse free movies and TV shows on Tubi's official website.</p>
+
+<a href="https://tubitv.com/" target="_blank" rel="noopener">Open Tubi</a>
+
+</div>
+
+<div class="movie" style="margin-top:15px">
+
+<h3>More entertainment</h3>
+
+<p>Search Tubi for movies, shows, comedy, action and more.</p>
+
+<a href="https://tubitv.com/search" target="_blank" rel="noopener">Search Tubi</a>
+
+</div>
+
+</section>
+
+<section id="playing" class="hidden">
+
+<button onclick="show('games')">← Back to games</button>
+
+<div id="playArea">
+
+<h2 id="gameTitle">Game</h2>
+
+<p id="gameInfo">Press Start to play</p>
+
+<canvas id="canvas" width="640" height="360"></canvas>
+
+<div id="controls">
+
+<button onclick="startGame()">Start / Restart</button>
+
+<button onclick="move(-1)">Left</button>
+
+<button onclick="move(1)">Right</button>
+
+<button onclick="jump()">Jump</button>
+
+</div>
+
+<p class="small">Keyboard: arrow keys or A and D. On touch screens use the buttons.</p>
+
+</div>
 
 </section>
 
 </main>
 
-<footer>PIXELPLAY</footer>
+<footer>PIXELPLAY • Games and entertainment</footer>
 
 <script>
 
-const games=[
+const styles=[
 
-["Slope","https://www.coolmathgames.com/0-slope"],
+{name:"Racing",type:"race",icon:"🏎️"},
 
-["Run 3","https://run3.io/"],
+{name:"Drifting",type:"drift",icon:"🏁"},
 
-["Basketball Stars","https://www.miniclip.com/games/basketball-stars"],
+{name:"Motorcycle",type:"bike",icon:"🏍️"},
 
-["Moto X3M","https://poki.com/en/g/moto-x3m"],
+{name:"Sports",type:"sports",icon:"🏀"},
 
-["Geometry Dash","https://www.coolmathgames.com/0-geometry-dash"],
+{name:"Soccer",type:"soccer",icon:"⚽"},
 
-["Subway Surfers","https://poki.com/en/g/subway-surfers"],
+{name:"Parkour",type:"parkour",icon:"🏃"},
 
-["Snow Rider 3D","https://poki.com/en/g/snow-rider-3d"],
+{name:"Space",type:"space",icon:"🚀"},
 
-["Drive Mad","https://poki.com/en/g/drive-mad"],
+{name:"Arcade",type:"arcade",icon:"👾"},
 
-["Eggy Car","https://poki.com/en/g/eggy-car"],
+{name:"Puzzle",type:"puzzle",icon:"🧩"},
 
-["Smash Karts","https://poki.com/en/g/smash-karts"],
-
-["Stickman Hook","https://poki.com/en/g/stickman-hook"],
-
-["Retro Bowl","https://poki.com/en/g/retro-bowl"],
-
-["Drift Hunters","https://poki.com/en/g/drift-hunters"],
-
-["Temple Run 2","https://poki.com/en/g/temple-run-2"],
-
-["Monkey Mart","https://poki.com/en/g/monkey-mart"]
+{name:"Survival",type:"survival",icon:"🛡️"}
 
 ];
 
-function render(list,id){
+let games=[];
 
-document.getElementById(id).innerHTML=list.map(g=>
+styles.forEach((s,i)=>{
 
-`<a class="tile game" href="${g[1]}" target="_blank" rel="noopener">${g[0]}</a>`
+ for(let n=1;n<=10;n++){
 
-).join("");
+  games.push({id:i*10+n,name:s.name+" Challenge "+n,category:s.name,type:s.type,level:n});
 
-}
+ }
 
-function showPage(page,btn){
+});
 
-document.getElementById("home").classList.toggle("hidden",page!=="home");
+function show(id){
 
-document.getElementById("games").classList.toggle("hidden",page!=="games");
+ ["home","games","movies","playing"].forEach(x=>document.getElementById(x).classList.add("hidden"));
 
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ document.getElementById(id).classList.remove("hidden");
 
-btn.classList.add("active");
-
-}
-
-function searchGames(value){
-
-const results=games.filter(g=>g[0].toLowerCase().includes(value.toLowerCase()));
-
-render(results,"homeGames");
-
-render(results,"allGames");
+ if(id==="games")renderGames();
 
 }
 
-render(games,"homeGames");
+function renderCategories(){
 
-render(games,"allGames");
+ document.getElementById("categories").innerHTML=styles.map(s=>
+
+ `<div class="game" onclick="filterCategory('${s.name}')"><strong>${s.icon} ${s.name}</strong><span class="small">10 challenges</span></div>`
+
+ ).join("");
+
+}
+
+function filterCategory(cat){
+
+ show("games");
+
+ document.getElementById("search").value=cat;
+
+ renderGames();
+
+}
+
+function renderGames(){
+
+ let q=document.getElementById("search").value.toLowerCase();
+
+ let found=games.filter(g=>(g.name+" "+g.category).toLowerCase().includes(q));
+
+ document.getElementById("gameList").innerHTML=found.map(g=>
+
+ `<div class="game" onclick="openGame(${g.id})"><strong>${g.name}</strong><span class="small">${g.category} • Level ${g.level}</span></div>`
+
+ ).join("")||"<p>No games found</p>";
+
+}
+
+let current=null,player={x:320,y:300},objects=[],score=0,playing=false,frame=0;
+
+const canvas=document.getElementById("canvas"),ctx=canvas.getContext("2d");
+
+function openGame(id){
+
+ current=games.find(g=>g.id===id);
+
+ show("playing");
+
+ document.getElementById("gameTitle").textContent=current.name;
+
+ startGame();
+
+}
+
+function startGame(){
+
+ if(!current)return;
+
+ player={x:320,y:300};
+
+ objects=[];score=0;frame=0;playing=true;
+
+ document.getElementById("gameInfo").textContent="Score: 0 • Avoid obstacles and collect points";
+
+ draw();
+
+}
+
+function move(dir){player.x=Math.max(20,Math.min(620,player.x+dir*28));draw()}
+
+function jump(){player.y=150;setTimeout(()=>{player.y=300;draw()},450);draw()}
+
+function draw(){
+
+ if(!current)return;
+
+ ctx.clearRect(0,0,640,360);
+
+ ctx.fillStyle="#0a1731";ctx.fillRect(0,0,640,360);
+
+ ctx.strokeStyle="#203d70";ctx.lineWidth=2;
+
+ for(let x=0;x<640;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,360);ctx.stroke()}
+
+ for(let y=0;y<360;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(640,y);ctx.stroke()}
+
+ let t=current.type;
+
+ ctx.fillStyle="#54aaff";
+
+ if(t==="sports"||t==="soccer"){
+
+  ctx.beginPath();ctx.arc(player.x,player.y,17,0,Math.PI*2);ctx.fill();
+
+  ctx.fillStyle="white";ctx.font="22px Arial";ctx.fillText(t==="sports"?"🏀":"⚽",player.x-13,player.y+8);
+
+ }else if(t==="space"){
+
+  ctx.fillStyle="#66d9ff";ctx.beginPath();ctx.moveTo(player.x,player.y-20);ctx.lineTo(player.x-16,player.y+18);ctx.lineTo(player.x+16,player.y+18);ctx.fill();
+
+ }else{
+
+  ctx.fillRect(player.x-14,player.y-20,28,40);
+
+  ctx.fillStyle="#fff";ctx.fillRect(player.x-8,player.y-12,5,5);ctx.fillRect(player.x+3,player.y-12,5,5);
+
+ }
+
+ ctx.fillStyle="#ffb84d";
+
+ ctx.font="18px Arial";
+
+ ctx.fillText("★",player.x+30,player.y-20);
+
+ ctx.fillStyle="white";ctx.font="16px Arial";ctx.fillText("Score: "+score,15,25);
+
+ ctx.fillText(current.category+" • Level "+current.level,420,25);
+
+}
+
+function tick(){
+
+ if(!playing)return;
+
+ frame++;
+
+ if(frame%30===0){score+=current.level;document.getElementById("gameInfo").textContent="Score: "+score+" • Keep going!"}
+
+ draw();
+
+ requestAnimationFrame(tick);
+
+}
+
+const oldStart=startGame;
+
+startGame=function(){oldStart();tick()};
+
+document.addEventListener("keydown",e=>{
+
+ if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a")move(-1);
+
+ if(e.key==="ArrowRight"||e.key.toLowerCase()==="d")move(1);
+
+ if(e.key===" "||e.key==="ArrowUp")jump();
+
+});
+
+renderCategories();renderGames();
 
 </script>
 
